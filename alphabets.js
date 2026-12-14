@@ -1,25 +1,11 @@
 function alphabets() {
-	texte = "";
-	styles = Object.keys(majuscules);
-	for (style of styles) {
-		for (caractère of entrée.value) {
-			if (caractère >= "A" && caractère <= "Z") {
-				indice = caractère.charCodeAt(0) - "A".charCodeAt(0);
-				texte += majuscules[style][indice] ?? caractère;
-			} else if (caractère >= "a" && caractère <= "z") {
-				indice = caractère.charCodeAt(0) - "a".charCodeAt(0);
-				texte += minuscules[style][indice] ?? caractère;
-			} else if (caractère >= "0" && caractère <= "9") {
-				indice = parseInt(caractère);
-				texte += chiffres[style][indice] ?? caractère;
-			} else {
-				texte += caractère;
-			}
-		}
-		texte += "<br>";
+	ligne = "<table>";
+	for (style of Object.keys(styles)) {
+		ligne += "<tr><td>" + styles[style]["nom"] + '</td><td onclick = "copier(this)">';
+		for (caractère of entrée.value) {ligne += styles[style][caractère] ?? caractère;}
+		ligne += "</td></tr>";
 	}
-	sortie.innerHTML = texte
-	document.querySelector("button").style.display = "inline";
+	sortie.innerHTML = ligne + "</table>";
 }
 
 majuscules = {"Normal": "ABCDEFGHIJKLMNOPQRSTUVWXYZ"};
