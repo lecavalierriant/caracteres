@@ -16,10 +16,8 @@
 <h1>Diacritiques</h1>
 
 <p>Entrez un caractère et un code :</p>
-<input type = "text" placeholder = "Caractère et code" id = "entrée">
-<br>
-<button onclick = "fusionner()">Fusionner</button>
-<table><tr><th onclick = "copier(this)" id = "sortie"></th></tr></table>
+<input type = "text" placeholder = "Caractère et code" id = "entrée" onchange = "fusionner()">
+<table onclick = "copier(this)" id = "sortie"></table>
 <br>
 
 <div>
